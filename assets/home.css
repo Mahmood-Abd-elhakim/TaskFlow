@@ -689,3 +689,106 @@ input[type="checkbox"] {
     cursor: pointer;
     padding: 10px;
 }
+/*  end productivity */
+
+/*  start editTaskDialog */
+
+.main main .edit-task-dialog{
+    padding: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 80vh;
+    width: 400px;
+    background-color: var(--sidebar);
+    color: var(--text);
+    border-radius: var(--border-radius-s);
+    border-color: var(--cards);
+}
+.main main .edit-task-dialog form{
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.main main .edit-task-dialog form .header{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+.main main .edit-task-dialog form .header span{
+    color: darkred;
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.main main .edit-task-dialog form .header span:hover {
+    transform: scale(1.2);
+}
+.main main .edit-task-dialog form label {
+    width: 100%;
+}
+.main main .edit-task-dialog form label p {
+    text-transform: capitalize;
+}
+.main main .edit-task-dialog form label input {
+    width: 100%;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    outline: none;
+    background-color: var(--cards);
+    border: 2px solid var(--background);
+    border-radius: var(--border-radius-s);
+    height: 40px;
+    padding-left: 10px;
+    color: var(--text);
+}
+.main main .edit-task-dialog form label input[type="date"]::-webkit-calendar-picker-indicator {
+    font-size: 20px;
+    margin-right: 5px;
+    color-scheme: dark;
+    cursor: pointer;
+}
+.main main .edit-task-dialog form label input[type="date"]{
+    color-scheme: dark;
+}
+.main main .edit-task-dialog form label input:focus{
+    border-color: var(--primary-purple);
+}
+.main main .edit-task-dialog form textarea{
+    max-width: 100%;
+    min-width: 100%;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    outline: none;
+    background-color: var(--cards);
+    border: 2px solid var(--background);
+    border-radius: var(--border-radius-s);
+    color: var(--text);
+    padding: 10px;
+    min-height: 150px;
+    max-height: 250px;
+}
+.main main .edit-task-dialog form textarea:focus{
+    border-color: var(--primary-purple);
+}
+.main main .edit-task-dialog form .action{
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+}
+.main main .edit-task-dialog form .action button{
+    width: 48%;
+    border-radius: var(--border-radius-s);
+    border: none;
+    color: var(--text);
+    background: var(--primary-purple);
+    font-size: var(--font-size-n);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.main main .edit-task-dialog form .action button[type = submit]:hover{
+    background-color: var(--success-green);
+}
+.main main .edit-task-dialog form .action button[type = button]:hover{
+    background-color: darkred
+}

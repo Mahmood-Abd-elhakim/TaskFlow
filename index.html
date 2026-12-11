@@ -149,7 +149,7 @@
 
                 </section>
 
-        <section class="productivity">
+                <section class="productivity">
             <div class="productivity-header">
                 <h2 class="productivity-title">Your Productivity Overview</h2>
                 <select class="productivity-range">
@@ -183,10 +183,7 @@
                     </canvas>
                 </div>
             </div>
-</section>
-
-
-
+                </section>
 
                 <dialog class="task-form">
                     <form id="task-form">
@@ -224,8 +221,10 @@
 
                 <dialog id="editTaskDialog" class="edit-task-dialog">
                     <form id="editTaskForm">
-                        <h2>Edit Task</h2>
-
+                        <div class="header">
+                            <h2>Edit Task</h2>
+                            <span><i class="fa-solid fa-x"></i></span>
+                        </div>
                         <label for="">
                             <p>Rename task</p>
                             <input type="text" id="editTaskTitle" placeholder="Enter the new task name" required>
@@ -241,8 +240,10 @@
                             <textarea placeholder="Edit task description" id="editTaskDescription"></textarea>
                         </label>
 
-                        <button type="submit">Save Changes</button>
-                        <button type="button" id="cancleEdit">Cancel</button>
+                        <div class="action">
+                            <button type="submit">save changes</button>
+                            <button type="button" id="cancleEdit">cancel</button>
+                        </div>
                     </form>
 
 

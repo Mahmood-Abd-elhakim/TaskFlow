@@ -16,6 +16,7 @@ export class TaskView{
         this.editTaskDescription = document.querySelector('#editTaskDescription')
         this.editDueDate = document.querySelector('#editDueData')
         this.cancelEdit = document.querySelector('#cancleEdit')
+        this.closeEditTask = document.querySelector('#editTaskForm .header span')
 
         this.totalTasks = document.querySelector("#total_tasks b")
         this.completedTasks = document.querySelector("#completed_tasks b")
@@ -134,9 +135,17 @@ export class TaskView{
         })
     }
     bindCancelEdit() {
+        this.editTaskDialog.addEventListener("click", function(event) {
+            if(event.target === editTaskDialog){
+                editTaskDialog.close();
+            }
+        });
         this.cancelEdit.addEventListener("click", () => {
             this.editTaskDialog.close();
-        })
+        });
+        this.closeEditTask.addEventListener("click", () => {
+            this.editTaskDialog.close();
+        });
     }
     bindSubmitEdit(handler){
         this.editTaskForm.addEventListener("submit", (event) => {

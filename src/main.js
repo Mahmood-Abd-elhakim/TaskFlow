@@ -60,19 +60,20 @@ taskView.bindSubmitEdit(async (id, data) => {
 
     await refresh()
 });
+
+let currentFilter = "total_tasks";
 taskView.bindCardFilter(async (id) => {
-    const allData = await getTasks.execute();
-    const filteredTasks = filterTasks.execute(allData, id);
-    taskView.renderTasks(filteredTasks)
+    currentFilter = id
+    refresh()
 });
 async function refresh() {
     const tasks = await getTasks.execute();  
     const stats = getStats(tasks);
     const weeklyStats = getWeeklyStats(tasks);
+    const filteredTasks = filterTasks.execute(tasks, currentFilter)
     
     
-
-    taskView.renderTasks(tasks);
+    taskView.renderTasks(filteredTasks);
     taskView.renderStats(stats);
     taskView.renderWeeklyStats(weeklyStats);
     renderDonut (stats.completed, (stats.total - stats.completed ))
@@ -80,7 +81,7 @@ async function refresh() {
 }
 refresh()
 
-// 
+// maib.js
 
 
 

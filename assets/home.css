@@ -54,7 +54,7 @@ dialog::backdrop{
     align-items: flex-start;
     border-right: 2px solid var(--cards);
 }
-.app .sidebar .sidebar-header{
+.app .sidebar .sidebar-header a{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -538,6 +538,7 @@ main .welcome button i{
     height: 35px;
     padding: 5px 10px;
     outline: none;
+    cursor: pointer;
 }
 .productivity .productivity-body{
     display: flex;
@@ -628,10 +629,12 @@ main .welcome button i{
     display: flex;
     align-items: flex-start;
     gap: 25px;
-    margin-bottom: 25px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #2a2f45;
 }
+.main main .tasks-section #tasksList .task-item:not(:last-child){
+    margin-bottom: 25px;
+    border-bottom: 2px solid #2a2f45;
+        padding-bottom: 10px;
+}       
 .main main .tasks-section #tasksList .task-item .header-task-item{
     display: flex;
     gap: 20px;

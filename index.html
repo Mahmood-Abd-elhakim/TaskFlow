@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- link css -->
+    <link rel="stylesheet" href="./assets/root.css">
+    <link rel="stylesheet" href="./assets/home.css">
+
+    <!-- font family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="app container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/img/logo.webp" alt="">
+                <h1>TaskFlow</h1>
+            </div>
+
+            <nav>
+                <ul>
+                    <li class="active"><a href="#"><i class="fa-solid fa-house"></i> dashboard</a></li>
+                    <li><a href="#"><i class="fa-solid fa-clipboard-list"></i> all tasks</a></li>
+                    <li><a href="#"><i class="fa-regular fa-circle-check"></i> completed tasks</a></li>
+                    <li><a href="#"><i class="fa-solid fa-gear"></i> settings</a></li>
+                </ul>
+            </nav>
+
+            <div class="productive">
+                <img src="assets/img/img-1.webp" alt="">
+                <h4>stay productive!</h4>
+                <p>you're doing great!</p>
+            </div>
+        </aside>
+
+        <div class="main container">
+            <header class="topbar">
+                <label class="search" for="">
+                    <button type="submit">
+                        <i class="fa-brands fa-sistrix"></i>
+                    </button>
+                    <input autocomplete="off" type="search" placeholder="Search Tasks...">
+                </label>
+
+                <div class="right">
+                    <label for="">
+                        <i class="fa-regular fa-bell"></i>
+                        <span> 0 </span>
+                    </label>
+                    <div class="dropdown-text">
+                        <img src="assets/img/user.jpeg" alt="">
+                        <p>user</p>
+                    </div>
+
+                    <div class="dropdown">
+                        <i id="dropdown-btn" class="fa-solid fa-chevron-down"></i>
+
+                        <div class="dropdown-Content">
+                            <div class="dropdown-header">
+                                <div>
+                                    <span class="dropdown-close">
+                                        <i class="fa-solid fa-x"></i>
+                                    </span>
+                                    <p class="name">user name</p>
+                                    <p class="email">user email</p>
+                                </div>
+                                <img src="assets/img/user.jpeg" alt="">
+                            </div>
+                            <ul>
+                                <li>my profile <i class="fa-regular fa-user"></i></li>
+                                <li>account settings <i class="fa-solid fa-gear"></i></li>
+                                <li>appearance <i class="fa-solid fa-palette"></i></li>
+                                <li>logout <i class="fa-solid fa-arrow-right-from-bracket"></i></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <section class="welcome">
+                    <div>
+                        <img src="assets/img/hand.webp" alt="">
+                        <div class="welcome-text">
+                            <h4>good morning, user!</h4>
+                            <p>Here's what's happening with your tasks today.</p>
+                        </div>
+                    </div>
+                    <button><i class="fa-solid fa-plus"></i> add new task</button>
+                </section>
+
+                <section class="cards ">
+                    <div class="card active" id="total_tasks">
+                        <span><i class="fa-solid fa-clipboard-list"></i></span>
+                        <div class="card-text">
+                            <b>0</b>
+                            <h4>total tasks</h4>
+                            <p>All tasks in your list</p>
+                        </div>
+                    </div>
+
+                    <div class="card" id="completed_tasks">
+                        <span><i class="fa-solid fa-check"></i></span>
+                        <div class="card-text">
+                            <b>0</b>
+                            <h4>completed</h4>
+                            <p>0% of your tasks</p>
+                        </div>
+                    </div>
+
+                    <div class="card" id="pending_tasks">
+                        <span><i class="fa-regular fa-clock"></i></span>
+                        <div class="card-text">
+                            <b>0</b>
+                            <h4>pending</h4>
+                            <p>Tasks still pending</p>
+                        </div>
+                    </div>
+
+                    <div class="card" id="due_tasks">
+                        <span><i class="fa-regular fa-calendar-days"></i></span>
+                        <div class="card-text">
+                            <b>0</b>
+                            <h4>due today</h4>
+                            <p>Tasks due today</p>
+                        </div>
+                    </div>
+
+                    <div class="card" id="overdue_tasks">
+                        <span><i class="fa-regular fa-calendar-xmark"></i></span>
+                        <div class="card-text">
+                            <b>0</b>
+                            <h4>overdue</h4>
+                            <p>Tasks past due date</p>
+                        </div>
+                    </div>
+
+                </section>
+
+        <section class="productivity">
+            <div class="productivity-header">
+                <h2 class="productivity-title">Your Productivity Overview</h2>
+                <select class="productivity-range">
+                    <option>This Week</option>
+                    <option>This Month</option>
+                </select>
+            </div>
+
+            <div class="productivity-body">
+
+                <div class="donut">
+                    <canvas id="donutChart">
+
+                    </canvas>
+                    <div class="donut-center">
+                        <strong id="donutPercent">67%</strong>
+                        <span>Completed</span>
+                    </div>
+                </div>
+
+                <!-- الـ legend -->
+                <ul class="legend">
+                    <li><span class="legend-dot legend-dot-done"></span> Completed <b id="legendDone">16</b></li>
+                    <li><span class="legend-dot legend-dot-pending"></span> Pending <b id="legendPending">8</b></li>
+                </ul>
+
+                <!-- الـ line chart -->
+                <div class="weekly">
+                    <canvas id="weeklyChart">
+
+                    </canvas>
+                </div>
+            </div>
+</section>
+
+
+
+
+                <dialog class="task-form">
+                    <form id="task-form">
+                        <div class="header">
+                            <h1>create new task</h1>
+                            <span><i class="fa-solid fa-x"></i></span>
+                        </div>
+
+                        <label for="">
+                            <p>task title</p>
+                            <input autocomplete="off" type="text" id="taskTitle" placeholder="Enter task name" required>
+                        </label>
+
+                        <label for="">
+                            <p>add due date</p>
+                            <input id="due_data" type="date" placeholder="Select Date">
+                        </label>
+
+                        <label for="">
+                            <p>write description</p>
+                            <textarea id="taskDescription" placeholder="Enter task description"></textarea>
+                        </label>
+                        <div class="action">
+                            <button class="save-task" type="submit">save</button>
+                            <button class="close-task" type="button">cancel</button>
+                        </div>
+                    </form>
+                </dialog>
+
+                <section class="tasks-section">
+                    <h2>My Tasks</h2>
+
+                    <div id="tasksList"></div>
+                </section>
+
+                <dialog id="editTaskDialog" class="edit-task-dialog">
+                    <form id="editTaskForm">
+                        <h2>Edit Task</h2>
+
+                        <label for="">
+                            <p>Rename task</p>
+                            <input type="text" id="editTaskTitle" placeholder="Enter the new task name" required>
+                        </label>
+
+                        <label for="">
+                            <p>edit due date</p>
+                            <input id="editDueData" type="date" placeholder="Select Date" value="today">
+                        </label>
+
+                        <label for="">
+                            <p>Edit description</p>
+                            <textarea placeholder="Edit task description" id="editTaskDescription"></textarea>
+                        </label>
+
+                        <button type="submit">Save Changes</button>
+                        <button type="button" id="cancleEdit">Cancel</button>
+                    </form>
+
+
+                </dialog>
+            </main>
+        </div>
+    </div>    
+
+
+
+
+
+
+
+
+    <!-- chart js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" ></script>
+
+    <script type="module" src="./src/presentation/home.js"></script>
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

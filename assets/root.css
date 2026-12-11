@@ -1,0 +1,36 @@
+:root {
+    /* colors */
+    --background: #0f111a;
+    --sidebar: #111522;
+    --cards: #1b2030;
+    --primary-purple: #6655f5;
+    --success-green: #19c995;
+    --pending-orange: #f5a623;
+    --text: #f4f5fa;
+    --text-secondary: #a0a6bd;
+
+    /* font size */
+    --font-size-s: 0.9rem;
+    --font-size-n: 1rem;
+    --font-size-m: 1.125rem;
+    --font-size-l: 1.25rem;
+    --font-size-xl: 2rem;
+    --font-size-xxl: 2.5rem;
+
+    /* font weight */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* border radius */
+    --border-radius-s: 8px;
+    --border-radius-m: 30px;
+    --border-radius-circle: 50%;
+
+    /* font family */
+    --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+
+    --transition: 0.3s
+}

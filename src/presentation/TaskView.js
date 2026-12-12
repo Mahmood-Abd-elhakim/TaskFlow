@@ -4,6 +4,7 @@ import { renderWeekly } from "./charts/lineChart.js";
 
 export class TaskView{
     constructor(){
+        this.taskDialog = document.querySelector('.task-form')
         this.taskForm = document.querySelector('#task-form')
         this.taskTitle = document.querySelector('#taskTitle')
         this.taskDescription = document.querySelector('#taskDescription')
@@ -30,6 +31,8 @@ export class TaskView{
         this.donutPercent = document.querySelector('#donutPercent')
         this.legendDone = document.querySelector('#legendDone')
         this.legendPending = document.querySelector('#legendPending')
+
+        this.myTasks = document.querySelector('.tasks-section')
     }
     renderTasks(tasks) {
         this.taskList.innerHTML="";
@@ -99,17 +102,18 @@ export class TaskView{
         });
     }
     bindAddTask(handler) {
-        this.taskForm.addEventListener("submit", (event) => {
+        this.taskForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
             const title = this.taskTitle.value.trim();
             const description = this.taskDescription.value.trim();
             const dueDate = this.taskDueDate.value;
-            handler({
+            await handler({
                 title,
                 description,
                 dueDate
             });
+            await this.taskDialog.close();
         });
     }
     bindToggleTask(handler) {
@@ -130,7 +134,11 @@ export class TaskView{
                 card.classList.add('active')
                 const id = card.id;
                 handler(id)
-
+                
+                this.myTasks.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                })
             })
         })
     }
@@ -168,7 +176,7 @@ export class TaskView{
         this.editTaskDialog.showModal();
         this.editTaskTitle.value = task.title;
         this.editTaskDescription.value = task.description;
-
+        this.editDueDate.value = task.dueDate || "";
         this.editTaskForm.dataset.taskId = task.id;
     }
     renderStats(stats) {

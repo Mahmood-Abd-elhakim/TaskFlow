@@ -27,35 +27,36 @@
                     <img src="assets/img/logo.webp" alt="">
                     <h1>TaskFlow</h1>
                 </a>
+                <span><i class="fa-solid fa-ellipsis-vertical"></i></span>
             </div>
 
             <nav>
                 <ul>
                     <li class="active"><a href="#"><i class="fa-solid fa-house"></i> dashboard</a></li>
                     <li><a href="#"><i class="fa-solid fa-clipboard-list"></i> all tasks</a></li>
-                    <li><a href="#"><i class="fa-regular fa-circle-check"></i> completed tasks</a></li>
                     <li><a href="#"><i class="fa-solid fa-gear"></i> settings</a></li>
                 </ul>
+                <div class="productive">
+                    <img src="assets/img/img-1.webp" alt="">
+                    <h4>stay productive!</h4>
+                    <p>you're doing great!</p>
+                </div>
             </nav>
 
-            <div class="productive">
-                <img src="assets/img/img-1.webp" alt="">
-                <h4>stay productive!</h4>
-                <p>you're doing great!</p>
-            </div>
+
         </aside>
 
-        <div class="main container">
+        <div class="main">
             <header class="topbar">
-                <label class="search" for="">
-                    <button type="submit">
-                        <i class="fa-brands fa-sistrix"></i>
+                <label class="search" >
+                    <button type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
                     <input autocomplete="off" type="search" placeholder="Search Tasks...">
                 </label>
 
                 <div class="right">
-                    <label for="">
+                    <label >
                         <i class="fa-regular fa-bell"></i>
                         <span> 0 </span>
                     </label>
@@ -192,17 +193,17 @@
                             <span><i class="fa-solid fa-x"></i></span>
                         </div>
 
-                        <label for="">
+                        <label>
                             <p>task title</p>
                             <input autocomplete="off" type="text" id="taskTitle" placeholder="Enter task name" required>
                         </label>
 
-                        <label for="">
+                        <label>
                             <p>add due date</p>
                             <input id="due_data" type="date" placeholder="Select Date">
                         </label>
 
-                        <label for="">
+                        <label>
                             <p>write description</p>
                             <textarea id="taskDescription" placeholder="Enter task description"></textarea>
                         </label>
@@ -225,17 +226,17 @@
                             <h2>Edit Task</h2>
                             <span><i class="fa-solid fa-x"></i></span>
                         </div>
-                        <label for="">
+                        <label>
                             <p>Rename task</p>
                             <input type="text" id="editTaskTitle" placeholder="Enter the new task name" required>
                         </label>
 
-                        <label for="">
+                        <label>
                             <p>edit due date</p>
-                            <input id="editDueData" type="date" placeholder="Select Date" value="today">
+                            <input id="editDueData" type="date" placeholder="Select Date">
                         </label>
 
-                        <label for="">
+                        <label>
                             <p>Edit description</p>
                             <textarea placeholder="Edit task description" id="editTaskDescription"></textarea>
                         </label>
@@ -248,6 +249,26 @@
 
 
                 </dialog>
+
+                <footer>
+                    <div class="footer-header">
+                        <div class="logo">
+                            <img src="assets/img/logo.webp" alt="">
+                            <h1>taskFlow</h1>
+                        </div>
+                        <aside>
+                            <a href="https://github.com/Mahmood-Abd-elhakim"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://www.linkedin.com/in/mahmood-a-elhakim-848966333/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B1o%2BNk3QDQgellK4ROZkBUg%3D%3D"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </aside>
+                    </div>
+                    <div class="footer-text">
+                        <p>Made for better productivity</p>
+                        <p>version 1.0.0</p>
+                    </div>
+                    <div class="footer-bottom">
+                        &copy; 2026 taskflow. all rights reserved
+                    </div>
+                </footer>
             </main>
         </div>
     </div>    

@@ -35,16 +35,36 @@ dialog::backdrop{
 
 .container {
     width: 95%;
-    max-width: 1400px;
+    max-width: 1600px;
     margin-inline: auto;
 }
-
+@media (max-width: 1200px) {
+    .container {
+        width: 95%;
+    }
+}
+@media (max-width: 1024px) {
+    .container {
+        width: 92%;
+    }
+}
+@media (max-width: 810px) {
+    .container {
+        width: 94%;
+    }
+}
+@media (max-width: 480px) {
+    .container {
+        width: 94%;
+    }
+}
 /* start add */
 .app{
     display: grid;
     grid-auto-flow: column;
     grid-template-columns: 225px 1fr;
     min-height: 100vh;
+    gap: 25px;
 }
 
 /* start sidebar */
@@ -53,6 +73,8 @@ dialog::backdrop{
     flex-direction: column;
     align-items: flex-start;
     border-right: 2px solid var(--cards);
+    background-color: var(--sidebar);
+    padding: 0 20px;
 }
 .app .sidebar .sidebar-header a{
     display: flex;
@@ -66,9 +88,15 @@ dialog::backdrop{
     width: 40px;
     height: 40px;
 }
+.app .sidebar .sidebar-header span {
+    display: none;
+}
 .app .sidebar nav{
-    border-bottom: 2px solid var(--cards);
     width: 90%;
+}
+.app .sidebar nav ul {
+    border-bottom: 2px solid var(--cards);
+    padding-bottom: 50px;
 }
 .app .sidebar nav li{
     margin-bottom: 15px;
@@ -98,7 +126,6 @@ dialog::backdrop{
     background-color: var(--cards);
     padding: 15px;
     line-height: 1.6;
-    width: 90%;
     border-radius: var(--border-radius-s);
     display: flex;
     flex-direction: column;
@@ -118,7 +145,9 @@ dialog::backdrop{
 }
 /* end sidebar */
 
+
 /* start topbar */
+
 .main .topbar{
     display: flex;
     justify-content: space-between;
@@ -219,6 +248,7 @@ dialog::backdrop{
     border-radius: var(--border-radius-s);
     border: 1px solid var(--cards);
     transition: var(--transition);
+    z-index: 100;
 }
 .main .dropdown-Content.active{
     right: 5px;
@@ -608,7 +638,8 @@ main .welcome button i{
     position: relative;
 
 }
-/*  */
+/* end productivity  */
+
 /* start tasks section */
 .main main .tasks-section{
     margin-bottom: 25px;
@@ -616,6 +647,7 @@ main .welcome button i{
     background-color: var(--cards);
     border-radius: var(--border-radius-s);
     border: 2px solid #2a2f45;
+    scroll-margin-top: 25px;
 }
 .main main .tasks-section h2{
     margin-bottom: 25px;
@@ -638,9 +670,8 @@ main .welcome button i{
 .main main .tasks-section #tasksList .task-item .header-task-item{
     display: flex;
     gap: 20px;
-}
-.main main .tasks-section #tasksList .task-item .header-task-item>div{
-    min-width: 250px;
+    justify-content: space-between;
+    width: 75%;
 }
 .main main .tasks-section #tasksList .task-item .header-task-item>div h3{
     font-style: var(--font-size-m);
@@ -650,11 +681,17 @@ main .welcome button i{
     color: var(--text-secondary);
     font-style: var(--font-size-n);
     margin-top: 5px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
 }
 .main main .tasks-section #tasksList .task-item .header-task-item .task-stats{
     display: flex;
     gap: 25px;
     font-size: var(--font-size-s);
+}
+.main main .tasks-section #tasksList .task-item .header-task-item .task-stats{
+    white-space: nowrap;
 }
 .main main .tasks-section #tasksList .task-item .header-task-item .task-stats .completed{
     color: var(--success-green);
@@ -689,10 +726,9 @@ input[type="checkbox"] {
     cursor: pointer;
     padding: 10px;
 }
-/*  end productivity */
+/*  end tasks */
 
 /*  start editTaskDialog */
-
 .main main .edit-task-dialog{
     padding: 20px;
     top: 50%;
@@ -792,3 +828,86 @@ input[type="checkbox"] {
 .main main .edit-task-dialog form .action button[type = button]:hover{
     background-color: darkred
 }
+/* end editTaskDialog  */
+
+/* start footer */
+footer{
+    background-color: var(--sidebar);
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 2px solid var(--cards);
+    border-radius: var(--border-radius-s);
+}
+footer .footer-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+footer .footer-header .logo{
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+footer .footer-header .logo img{
+    width: 40px;
+    height: 40px;
+}
+footer .footer-header aside{
+    display: flex;
+    gap: 15px;
+    font-size: var(--font-size-l);
+}
+footer .footer-header aside i{
+    transition: var(--transition);
+}
+footer .footer-header aside a:hover i{
+    color: var(--primary-purple);
+}
+footer .footer-header{
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--cards);
+    margin-bottom: 15px;
+}
+footer .footer-text{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+footer .footer-bottom{
+    text-align: center;
+}
+/* end footer */
+
+/* ==================================
+    responsive design 
+================================== */
+
+@media (max-width: 1200px) {
+
+    
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -97,6 +97,8 @@ dialog::backdrop{
 .app .sidebar nav ul {
     border-bottom: 2px solid var(--cards);
     padding-bottom: 50px;
+}.app .sidebar nav ul span{
+    display: none;
 }
 .app .sidebar nav li{
     margin-bottom: 15px;
@@ -916,6 +918,7 @@ footer .footer-bottom{
         position: relative;
     }
     .app .sidebar nav ul span{
+        display: block;
         position: absolute;
         top: 0;
         right: 0;

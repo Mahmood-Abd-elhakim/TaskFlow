@@ -81,7 +81,6 @@
                             <ul>
                                 <li>my profile <i class="fa-regular fa-user"></i></li>
                                 <li>account settings <i class="fa-solid fa-gear"></i></li>
-                                <li>appearance <i class="fa-solid fa-palette"></i></li>
                                 <li>logout <i class="fa-solid fa-arrow-right-from-bracket"></i></li>
                             </ul>
                         </div>
@@ -154,9 +153,9 @@
                 <section class="productivity">
             <div class="productivity-header">
                 <h2 class="productivity-title">Your Productivity Overview</h2>
-                <select class="productivity-range">
-                    <option>This Week</option>
-                    <option>This Month</option>
+                <select class="productivity-range" id="rangeSelect">
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
                 </select>
             </div>
 
@@ -284,6 +283,7 @@
     <!-- chart js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js" ></script>
 
+    <script type="module" src="./src/presentation/layout.js"></script>    
     <script type="module" src="./src/presentation/home.js"></script>
     <script type="module" src="./src/main.js"></script>
 </body>

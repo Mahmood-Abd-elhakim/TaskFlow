@@ -21,24 +21,40 @@ export function getStats(tasks) {
     return { total, completed, pending, due, overdue, rate };
 }
 
-export function getWeeklyStats(tasks){
-    let dates =[];
+export function getWeeklyStats(tasks, range = "week") {
+    let dates = [];
     let values = [];
 
-    for (let i = 6; i >= 0; i--){
-        const data = new Date();
-        data.setDate(data.getDate()-i);
-        const StringData = data.toLocaleDateString('en-CA');
-        const dayName = data.toLocaleDateString('en-US', {
-            weekday: 'short'
-        });
-        dates.push(dayName)
+    if (range === "month") {
+        for (let i = 11; i >= 0; i--) {
+            const data = new Date();
+            data.setDate(1); //
+            data.setMonth(data.getMonth() - i);
 
-        const dayTasks = tasks.filter(task =>
-            task.createdAt === StringData
-        ).length
-        values.push(dayTasks)
+            const StringData = data.toLocaleDateString("en-CA").slice(0, 7); // "2026-12"
+            const monthName = data.toLocaleDateString("en-US", { month: "short" });
+            dates.push(monthName);
+
+            const monthTasks = tasks.filter(task =>
+                task.createdAt?.slice(0, 7) === StringData
+            ).length;
+            values.push(monthTasks);
+        }
+    } else {
+        for (let i = 6; i >= 0; i--) {
+            const data = new Date();
+            data.setDate(data.getDate() - i);
+
+            const StringData = data.toLocaleDateString("en-CA");
+            const dayName = data.toLocaleDateString("en-US", { weekday: "short" });
+            dates.push(dayName);
+
+            const dayTasks = tasks.filter(task =>
+                task.createdAt === StringData
+            ).length;
+            values.push(dayTasks);
+        }
     }
-    return { dates, values }
-}
 
+    return { dates, values };
+}

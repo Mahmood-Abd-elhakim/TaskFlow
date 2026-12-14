@@ -6,6 +6,7 @@
     --primary-purple: #6655f5;
     --success-green: #19c995;
     --pending-orange: #f5a623;
+    --danger: darkred;
     --text: #f4f5fa;
     --text-secondary: #a0a6bd;
 
@@ -33,4 +34,16 @@
     --font-body: "Inter", system-ui, sans-serif;
 
     --transition: 0.3s
+}
+[data-theme="light"]{
+    --background: #f5f6fa;
+    --sidebar: #ffffff;
+    --cards: #eaecf4;
+    --primary-purple: #6655f5;
+    --success-green: #19a879;
+    --pending-orange: #d98a16;
+    --danger: red;
+    --text: #202338;
+    --text-secondary: #747b91;
+
 }

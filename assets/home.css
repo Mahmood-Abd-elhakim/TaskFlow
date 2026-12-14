@@ -211,7 +211,7 @@ dialog::backdrop{
     position: absolute;
     top: -15px;
     right: -15px;
-    background-color: darkred;
+    background-color: var(--danger);
     font-size: 15px;
     width: 20px;
     height: 20px;
@@ -274,7 +274,7 @@ dialog::backdrop{
     position: absolute;
     top: 5px;
     left: 10px;
-    color: darkred;
+    color: var(--danger);
     font-size: 18px;
     cursor: pointer;
     transition: var(--transition);
@@ -313,7 +313,7 @@ dialog::backdrop{
 }
 
 .main .dropdown-Content ul li:last-child{
-    color: darkred;
+    color: var(--danger);
 }
 /* end topbar */
 
@@ -438,10 +438,10 @@ main .welcome button i{
     background: #37307e;
 }
 .main main .cards .card#overdue_tasks{
-    border-left: 4px solid darkred;
+    border-left: 4px solid var(--danger);
 }
 .main main .cards .card#overdue_tasks span{
-    background: darkred;
+    background: var(--danger);
 }
 /* end cards */
 
@@ -469,7 +469,7 @@ main .welcome button i{
     margin-bottom: 25px;
 }
 .main main dialog.task-form form .header span{
-    color: darkred;
+    color: var(--danger);
     font-size: 18px;
     cursor: pointer;
     transition: var(--transition);
@@ -543,7 +543,7 @@ main .welcome button i{
     background-color: var(--success-green);
 }
 .main main dialog.task-form form .action .close-task:hover{
-    background-color: darkred
+    background-color: var(--danger);
 }
 /* end add task */
 
@@ -721,7 +721,7 @@ main .welcome button i{
     transform: scale(1.2);
 }
 .main main .tasks-section #tasksList .task-item .task-btns .delete-task:hover{
-    color: darkred;
+    color: var(--danger);;
 }
 input[type="checkbox"] {
     width: 15px;
@@ -757,7 +757,7 @@ input[type="checkbox"] {
     margin-bottom: 25px;
 }
 .main main .edit-task-dialog form .header span{
-    color: darkred;
+    color: var(--danger);;
     font-size: 18px;
     cursor: pointer;
     transition: var(--transition);
@@ -831,7 +831,7 @@ input[type="checkbox"] {
     background-color: var(--success-green);
 }
 .main main .edit-task-dialog form .action button[type = button]:hover{
-    background-color: darkred
+    background-color: var(--danger);
 }
 /* end editTaskDialog  */
 
@@ -890,6 +890,7 @@ footer .footer-bottom{
 @media (max-width: 1024px) {
     .app {
         display: block;
+        overflow: hidden;
     }
     .app nav{
         display: flex;
@@ -902,7 +903,7 @@ footer .footer-bottom{
         top: 55px;
         z-index: 100;
         transition: var(--transition);
-        left: -80%;
+        left: -100%;
     }
     .app nav.active{
         display: flex;
@@ -923,7 +924,7 @@ footer .footer-bottom{
         top: 0;
         right: 0;
         font-size: 18px;
-        color: darkred;
+        color: var(--danger);
         cursor: pointer;
         transition: var(--transition);
     }
@@ -967,12 +968,12 @@ footer .footer-bottom{
         color: var(--primary-purple);
         transform: scale(1.1);
     }
-
 }
 
 @media (max-width: 768px) {
     main .welcome button {
         padding: 5px;
+        gap: 8px;
     }
     main .welcome .welcome-text h4 {
         font-size: var(--font-size-l);
@@ -991,10 +992,13 @@ footer .footer-bottom{
 
 @media (max-width: 480px) {
     .main .topbar .search {
-        width: 55%;
+        width: 50%;
     }
     .main main .tasks-section #tasksList .task-item .header-task-item {
         flex-wrap: wrap;
+    }
+    .main main .tasks-section #tasksList .task-item .header-task-item .task-stats{
+        font-size: 14px;
     }
 }
 

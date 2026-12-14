@@ -22,13 +22,9 @@ const filterTasks = new FilterTasks()
 import { SearchTasks } from "./application/SearchTasks.js";
 const searchTasks = new SearchTasks()
 
-import { getStats } from "./sherd/helpers.js";
-
-import { getWeeklyStats } from "./sherd/helpers.js";
+import { getStats, getWeeklyStats } from "./sherd/helpers.js";
 
 import { renderDonut } from "./presentation/charts/donutChart.js";
-
-
 
 taskView.bindAddTask(async (taskData) => {
     await addTask.execute({
@@ -68,6 +64,8 @@ taskView.bindSubmitEdit(async (id, data) => {
 
 let currentFilter = "total_tasks";
 let currentSearch = "";
+let currentRange = "week";
+
 taskView.bindCardFilter(async (id) => {
     currentFilter = id
     await refresh()
@@ -76,11 +74,15 @@ taskView.bindSearchTasks(async (value) => {
     currentSearch = value
     await refresh()
 });
+taskView.bindRangeChange(async (value) => {
+    currentRange = value
+    await refresh()
+});
 
 async function refresh() {
     const tasks = await getTasks.execute();  
     const stats = getStats(tasks);
-    const weeklyStats = getWeeklyStats(tasks);
+    const weeklyStats = getWeeklyStats(tasks, currentRange);
     const filteredTasks = filterTasks.execute(tasks, currentFilter)
     const searchedTasks = searchTasks.execute(filteredTasks, currentSearch)
     
@@ -88,17 +90,5 @@ async function refresh() {
     taskView.renderStats(stats);
     taskView.renderWeeklyStats(weeklyStats);
     renderDonut (stats.completed, (stats.total - stats.completed ))
-    // renderWeekly(values)
 }
 refresh()
-
-// maib.js
-
-
-
-
-
-
-
-
-

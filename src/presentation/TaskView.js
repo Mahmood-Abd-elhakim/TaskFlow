@@ -35,6 +35,8 @@ export class TaskView{
         this.myTasks = document.querySelector('.tasks-section')
 
         this.search = document.querySelector('.search input')
+
+        this.rangeSelect = document.querySelector('#rangeSelect')
     }
     renderTasks(tasks) {
         this.taskList.innerHTML="";
@@ -178,6 +180,11 @@ export class TaskView{
                 description
             })
         })
+    }
+    bindRangeChange(handler){
+    this.rangeSelect.addEventListener('change', () => {
+        handler(this.rangeSelect.value)
+    })
     }
     showEditForm(task) {
         this.editTaskDialog.showModal();

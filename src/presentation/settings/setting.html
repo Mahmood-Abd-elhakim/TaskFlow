@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Settings</title>
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- link css -->
+    <link rel="stylesheet" href="../../../assets/root.css">
+    <link rel="stylesheet" href="../../../assets/home.css">
+
+    <!-- font family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="app container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../../../index.html">
+                    <img src="../../../assets/img/logo.webp" alt="">
+                    <h1>TaskFlow</h1>
+                </a>
+                <span><i class="fa-solid fa-ellipsis-vertical"></i></span>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-house"></i> dashboard</a></li>
+                    <li><a href="#"><i class="fa-solid fa-clipboard-list"></i> all tasks</a></li>
+                    <li class="active"><a href="#"><i class="fa-solid fa-gear"></i> settings</a></li>
+                    <span> <i class="fa-solid fa-x"></i> </span>
+                </ul>
+                <div class="productive">
+                    <img src="../../../assets/img/img-1.webp" alt="">
+                    <h4>stay productive!</h4>
+                    <p>you're doing great!</p>
+                </div>
+            </nav>
+
+
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <label class="search" >
+                    <button type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <input autocomplete="off" type="search" placeholder="Search Tasks...">
+                </label>
+
+                <div class="right">
+                    <label >
+                        <i class="fa-regular fa-bell"></i>
+                        <span> 0 </span>
+                    </label>
+                    <div class="dropdown-text dropdown" >
+                        <img src="../../../assets/img/user.jpeg" alt="">
+                        <p>user</p>
+
+                        <i id="dropdown-btn" class="fa-solid fa-chevron-down"></i>
+
+                        <div class="dropdown-Content">
+                            <div class="dropdown-header">
+                                <div>
+                                    <span class="dropdown-close">
+                                        <i class="fa-solid fa-x"></i>
+                                    </span>
+                                    <p class="name">user name</p>
+                                    <p class="email">user email</p>
+                                </div>
+                                <img src="../../../assets/img/user.jpeg" alt="">
+                            </div>
+                            <ul>
+                                <li>my profile <i class="fa-regular fa-user"></i></li>
+                                <li>account settings <i class="fa-solid fa-gear"></i></li>
+                                <li>logout <i class="fa-solid fa-arrow-right-from-bracket"></i></li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                </div>
+            </header>
+
+            <main>
+
+                <footer>
+                    <div class="footer-header">
+                        <div class="logo">
+                            <img src="../../../assets/img/logo.webp" alt="">
+                            <h1>taskFlow</h1>
+                        </div>
+                        <aside>
+                            <a href="https://github.com/Mahmood-Abd-elhakim"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://www.linkedin.com/in/mahmood-a-elhakim-848966333/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B1o%2BNk3QDQgellK4ROZkBUg%3D%3D"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </aside>
+                    </div>
+                    <div class="footer-text">
+                        <p>Made for better productivity</p>
+                        <p>version 1.0.0</p>
+                    </div>
+                    <div class="footer-bottom">
+                        &copy; 2026 TaskFlow. all rights reserved
+                    </div>
+                </footer>
+            </main>
+        </div>
+    </div>    
+
+    <!-- chart js -->
+    <script type="module" src="../../../src/presentation/layout.js"></script>   
+    <script type="module" src="../settings/settings.js"></script>
+</body>
+</html>

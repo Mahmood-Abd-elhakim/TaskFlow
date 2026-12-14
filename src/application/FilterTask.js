@@ -14,8 +14,8 @@ export class FilterTasks{
         }
         if(filterType === "pending_tasks" ){
             tasks = tasks.filter(task => 
-                !task.completed && task.dueDate > today || 
-            !task.completed && task.dueDate === "" 
+                !task.completed && (task.dueDate > today || 
+            !task.completed && task.dueDate === "")
             )
         }
         if(filterType === "due_tasks" ){

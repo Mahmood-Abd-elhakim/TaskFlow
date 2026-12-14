@@ -33,6 +33,8 @@ export class TaskView{
         this.legendPending = document.querySelector('#legendPending')
 
         this.myTasks = document.querySelector('.tasks-section')
+
+        this.search = document.querySelector('.search input')
     }
     renderTasks(tasks) {
         this.taskList.innerHTML="";
@@ -140,6 +142,11 @@ export class TaskView{
                     block: "start"
                 })
             })
+        })
+    }
+    bindSearchTasks(handler){
+        this.search.addEventListener('input', () => {
+            handler(this.search.value)
         })
     }
     bindCancelEdit() {

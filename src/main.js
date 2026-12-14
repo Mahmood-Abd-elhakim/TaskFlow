@@ -19,11 +19,16 @@ const taskView = new TaskView();
 import { FilterTasks } from "./application/FilterTask.js";
 const filterTasks = new FilterTasks()
 
+import { SearchTasks } from "./application/SearchTasks.js";
+const searchTasks = new SearchTasks()
+
 import { getStats } from "./sherd/helpers.js";
 
 import { getWeeklyStats } from "./sherd/helpers.js";
 
 import { renderDonut } from "./presentation/charts/donutChart.js";
+
+
 
 taskView.bindAddTask(async (taskData) => {
     await addTask.execute({
@@ -62,18 +67,24 @@ taskView.bindSubmitEdit(async (id, data) => {
 });
 
 let currentFilter = "total_tasks";
+let currentSearch = "";
 taskView.bindCardFilter(async (id) => {
     currentFilter = id
-    refresh()
+    await refresh()
 });
+taskView.bindSearchTasks(async (value) => {
+    currentSearch = value
+    await refresh()
+});
+
 async function refresh() {
     const tasks = await getTasks.execute();  
     const stats = getStats(tasks);
     const weeklyStats = getWeeklyStats(tasks);
     const filteredTasks = filterTasks.execute(tasks, currentFilter)
+    const searchedTasks = searchTasks.execute(filteredTasks, currentSearch)
     
-    
-    taskView.renderTasks(filteredTasks);
+    taskView.renderTasks(searchedTasks);
     taskView.renderStats(stats);
     taskView.renderWeeklyStats(weeklyStats);
     renderDonut (stats.completed, (stats.total - stats.completed ))

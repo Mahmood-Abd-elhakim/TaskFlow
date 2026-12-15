@@ -552,7 +552,7 @@ main .welcome button i{
     background-color: var(--cards);
     padding: 20px;
     border-radius: var(--border-radius-s);
-    border: 2px solid #2a2f45;
+    border: 2px solid var(--border-color);
     margin-bottom: 25px;
 }
 .productivity .productivity-header{
@@ -628,7 +628,7 @@ main .welcome button i{
     background-color: var(--success-green);
 }
 .productivity .productivity-body .legend li .legend-dot-pending{
-    background-color: #2a2f45;
+    background-color: var(--border-color);
 }
 .productivity .productivity-body .legend li #legendDone{
     margin-left: auto;
@@ -651,13 +651,13 @@ main .welcome button i{
     padding: 20px;
     background-color: var(--cards);
     border-radius: var(--border-radius-s);
-    border: 2px solid #2a2f45;
+    border: 2px solid var(--border-color);
     scroll-margin-top: 25px;
 }
 .main main .tasks-section h2{
     margin-bottom: 25px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #2a2f45 ;
+    border-bottom: 2px solid var(--border-color);
 }
 .main main .tasks-section #tasksList{
     padding-inline: 20px;
@@ -669,7 +669,7 @@ main .welcome button i{
 }
 .main main .tasks-section #tasksList .task-item:not(:last-child){
     margin-bottom: 25px;
-    border-bottom: 2px solid #2a2f45;
+    border-bottom: 2px solid var(--border-color);
         padding-bottom: 10px;
 }       
 .main main .tasks-section #tasksList .task-item .header-task-item{

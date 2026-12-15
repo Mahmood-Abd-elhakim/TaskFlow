@@ -1,4 +1,5 @@
 :root {
+    
     /* colors */
     --background: #0f111a;
     --sidebar: #111522;
@@ -9,6 +10,7 @@
     --danger: darkred;
     --text: #f4f5fa;
     --text-secondary: #a0a6bd;
+    --border-color: #2a2f45;
 
     /* font size */
     --font-size-s: 0.9rem;
@@ -36,6 +38,17 @@
     --transition: 0.3s
 }
 [data-theme="light"]{
+    transition: 
+            background-color 0.3s ease,
+            coloe 0.3s ease;
+}
+body, header, aside, main, footer, section, article, input, textarea, select, button{
+    transition: 
+            background-color 0.3s ease,
+            color 0.3s ease,
+            border-color 0.3s ease;
+}
+[data-theme="light"]{
     --background: #f5f6fa;
     --sidebar: #ffffff;
     --cards: #eaecf4;
@@ -45,5 +58,6 @@
     --danger: red;
     --text: #202338;
     --text-secondary: #747b91;
+    --border-color: #ffffff
 
 }

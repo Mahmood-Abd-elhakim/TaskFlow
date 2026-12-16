@@ -12,8 +12,34 @@ import { SettingsView } from '../settings/SettingsView.js'
 
 settingsView.colortheme((theme) => {
     saveTheme.execute(theme);
-    document.documentElement.dataset.theme = theme;
+    document.startViewTransition(() => {
+        document.documentElement.dataset.theme = theme
+    })
 });
-
 const currentThem = getTheme.execute()
 settingsView.setSelectedTheme(currentThem)
+
+
+import { LocalStorageLanguageRepository } from "../../infrastructure/localStorageLanguageRepository.js";
+import { SaveLanguage } from "../../application/SaveLanguage.js";
+import { translations } from "../language/translations.js";
+import { LanguageView } from "../language/LanguageView.js";
+import { GetLanguage } from "../../application/GetLanguage.js";
+
+const languageRepository = new LocalStorageLanguageRepository();
+
+const getLanguage = new GetLanguage(languageRepository);
+const currentLanguage = getLanguage.execute();
+
+const saveLanguage = new SaveLanguage(languageRepository);
+const languageView = new LanguageView(translations);
+
+settingsView.setSelectedLanguage(currentLanguage);
+
+settingsView.language((language) => {
+    saveLanguage.execute(language);
+
+    document.startViewTransition(() => {
+        languageView.render(language);
+    });
+});

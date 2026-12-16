@@ -9,9 +9,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <!-- link css -->
-    <link rel="stylesheet" href="../../../assets/root.css">
-    <link rel="stylesheet" href="../../../assets/home.css">
-    <link rel="stylesheet" href="./settings.css">
+    <link rel="stylesheet" href="./assets/settings.css">
+    <link rel="stylesheet" href="./assets/home.css">
+    <link rel="stylesheet" href="./assets/root.css">
 
     <!-- font family -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +24,8 @@
     <div class="app container">
         <aside class="sidebar">
             <div class="sidebar-header">
-                <a href="../../../index.html">
-                    <img src="../../../assets/img/logo.webp" alt="">
+                <a href="./index.html">
+                    <img src="./assets/img/logo.webp" alt="">
                     <h1>TaskFlow</h1>
                 </a>
                 <span><i class="fa-solid fa-ellipsis-vertical"></i></span>
@@ -33,13 +33,13 @@
 
             <nav>
                 <ul>
-                    <li><a href="../../../index.html"><i class="fa-solid fa-house"></i> dashboard</a></li>
-                    <li><a href="#"><i class="fa-solid fa-clipboard-list"></i> all tasks</a></li>
-                    <li class="active"><a href="#"><i class="fa-solid fa-gear"></i> settings</a></li>
+                    <li><a href="./index.html"><i class="fa-solid fa-house"></i> <p data-i18n="dashboard"> dashboard </p> </a></li>
+                    <li><a href="#"><i class="fa-solid fa-clipboard-list"></i> <p data-i18n="all_tasks"> all tasks </p></a></li>
+                    <li class="active"><a href="#"><i class="fa-solid fa-gear"></i> <p data-i18n="settings"> settings </p></a></li>
                     <span> <i class="fa-solid fa-x"></i> </span>
                 </ul>
                 <div class="productive">
-                    <img src="../../../assets/img/img-1.webp" alt="">
+                    <img src="./assets/img/img-1.webp" alt="">
                     <h4>stay productive!</h4>
                     <p>you're doing great!</p>
                 </div>
@@ -64,7 +64,7 @@
                         <span> 0 </span>
                     </label>
                     <div class="dropdown-text dropdown" >
-                        <img src="../../../assets/img/user.jpeg" alt="">
+                        <img src="./assets/img/user.jpeg" alt="">
                         <p>user</p>
 
                         <i id="dropdown-btn" class="fa-solid fa-chevron-down"></i>
@@ -75,15 +75,15 @@
                                     <span class="dropdown-close">
                                         <i class="fa-solid fa-x"></i>
                                     </span>
-                                    <p class="name">user name</p>
+                                    <p class="name" >user name</p>
                                     <p class="email">user email</p>
                                 </div>
-                                <img src="../../../assets/img/user.jpeg" alt="">
+                                <img src="./assets/img/user.jpeg" alt="">
                             </div>
                             <ul>
-                                <li>my profile <i class="fa-regular fa-user"></i></li>
-                                <li>account settings <i class="fa-solid fa-gear"></i></li>
-                                <li>logout <i class="fa-solid fa-arrow-right-from-bracket"></i></li>
+                                <li data-i18n="my_profile">my profile <i class="fa-regular fa-user"></i></li>
+                                <li data-i18n="account_settings">account settings <i class="fa-solid fa-gear"></i></li>
+                                <li data-i18n="logout">logout <i class="fa-solid fa-arrow-right-from-bracket"></i></li>
                             </ul>
                         </div>
                     </div>
@@ -95,43 +95,41 @@
             <main>
                 <section class="setting">
                     <div class="appearance-header">
-                        <h3>appearance</h3>
-                        <p>Customize the look and feel of TaskFlow to match your preference.</p>
+                        <h3 data-i18n="appearance">appearance</h3>
+                        <p data-i18n="appearance_p">Customize the look and feel of TaskFlow to match your preference.</p>
                     </div>
 
                     <fieldset class="theme-setting" id="appearance">
-                        <legend>color theme </legend>
+                        <legend data-i18n="color_theme">color theme </legend>
                         <label id="darkMode">
                             <input type="radio" name="theme" value="dark" checked>
-                            <span>dark mode <i class="fa-solid fa-moon"></i> </span>
+                            <span data-i18n="dark_mode">dark mode </span>
                         </label>
 
                         <label id="lightMode">
                             <input type="radio" name="theme" value="light">
-                            <span>light mode <i class="fa-solid fa-sun"></i> </span>
+                            <span data-i18n="light_mode">light mode</span>
                         </label>
 
-                    </fieldset>
-                    
-                        
+                    </fieldset>   
                 </section>
 
                 <section class="setting">
                     <div class="language-header">
-                        <h3>language</h3>
-                        <p>Choose your preferred language for TaskFlow.</p>
+                        <h3 data-i18n="language">language</h3>
+                        <p data-i18n="language_p">Choose your preferred language for TaskFlow.</p>
                     </div>
 
                     <fieldset class="language-setting" id="language">
-                        <legend>interface language</legend>
+                        <legend data-i18n="language_legend" >interface language</legend>
                         <label id="english">
-                            <input type="radio" name="language" value="english" checked>
-                            <span>english</span>
+                            <input type="radio" name="language" value="en" checked>
+                            <span data-i18n="english">english</span>
                         </label>
 
                         <label id="arabic">
-                            <input type="radio" name="language" value="arabic">
-                            <span>العربية</span>
+                            <input type="radio" name="language" value="ar">
+                            <span data-i18n="arabic">العربية</span>
                         </label>
 
                     </fieldset>
@@ -142,7 +140,7 @@
                 <footer>
                     <div class="footer-header">
                         <div class="logo">
-                            <img src="../../../assets/img/logo.webp" alt="">
+                            <img src="./assets/img/logo.webp" alt="">
                             <h1>taskFlow</h1>
                         </div>
                         <aside>
@@ -151,10 +149,10 @@
                         </aside>
                     </div>
                     <div class="footer-text">
-                        <p>Made for better productivity</p>
-                        <p>version 1.0.0</p>
+                        <p data-i18n="footer_p">Made for better productivity</p>
+                        <p data-i18n="version">version 1.0.0</p>
                     </div>
-                    <div class="footer-bottom">
+                    <div class="footer-bottom" data-i18n="footer">
                         &copy; 2026 TaskFlow. all rights reserved
                     </div>
                 </footer>
@@ -163,7 +161,7 @@
     </div>    
 
     <!-- chart js -->
-    <script type="module" src="../../../src/presentation/layout.js"></script>   
-    <script type="module" src="../settings/settings.js"></script>
+    <script type="module" src="./src/presentation/layout.js"></script>   
+    <script type="module" src="./src/presentation/settings/settings.js"></script>
 </body>
 </html>

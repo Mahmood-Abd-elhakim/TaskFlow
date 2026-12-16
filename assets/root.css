@@ -38,17 +38,6 @@
     --transition: 0.3s
 }
 [data-theme="light"]{
-    transition: 
-            background-color 0.3s ease,
-            coloe 0.3s ease;
-}
-body, header, aside, main, footer, section, article, input, textarea, select, button{
-    transition: 
-            background-color 0.3s ease,
-            color 0.3s ease,
-            border-color 0.3s ease;
-}
-[data-theme="light"]{
     --background: #f5f6fa;
     --sidebar: #ffffff;
     --cards: #eaecf4;
@@ -60,4 +49,17 @@ body, header, aside, main, footer, section, article, input, textarea, select, bu
     --text-secondary: #747b91;
     --border-color: #ffffff
 
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+    animation: reveal 0.6s ease;
+}
+
+@keyframes reveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
 }

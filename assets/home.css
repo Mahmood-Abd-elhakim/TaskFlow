@@ -178,7 +178,7 @@ dialog::backdrop{
     height: 100%;
     width: 100%;
     color: var(--text);
-    padding-left: 10px;
+    padding-inline-start: 10px;
 }
 .main .topbar .search button{
     background-color: transparent;
@@ -243,7 +243,7 @@ dialog::backdrop{
 }
 .main .dropdown-Content{
     position: absolute;
-    right: 0px;
+    inset-inline-start: -191%;
     width: 300px;
     top: 55px;
     padding: 30px 20px;
@@ -256,7 +256,7 @@ dialog::backdrop{
     pointer-events: none;
 }
 .main .dropdown-Content.active{
-    right: 0;
+    inset-inline-start: -191%;
     top: 55px;
     opacity: 1;
     pointer-events: auto;
@@ -273,7 +273,7 @@ dialog::backdrop{
 .main .dropdown-Content .dropdown-header .dropdown-close{
     position: absolute;
     top: 5px;
-    left: 10px;
+    inset-inline-start: 15px;
     color: var(--danger);
     font-size: 18px;
     cursor: pointer;
@@ -903,11 +903,11 @@ footer .footer-bottom{
         top: 55px;
         z-index: 100;
         transition: var(--transition);
-        left: -100%;
+        inset-inline-start: -100%;
     }
     .app nav.active{
         display: flex;
-        left: 4%;
+        inset-inline-start: 3%;
     }
     .app nav .productive{
         display: none;
@@ -922,7 +922,7 @@ footer .footer-bottom{
         display: block;
         position: absolute;
         top: 0;
-        right: 0;
+        inset-inline-start: 95%;
         font-size: 18px;
         color: var(--danger);
         cursor: pointer;

@@ -10,6 +10,7 @@ closeNavDropdownBtn.addEventListener('click', function(){
     navDropdown.classList.remove('active')
 })
 
+// ==============================
 const dropdownBtn = document.querySelector('#dropdown-btn')
 const dropdownContent = document.querySelector('.dropdown-Content')
 const dropdownClose = document.querySelector('.dropdown-close')
@@ -22,6 +23,7 @@ dropdownClose.addEventListener('click', function(){
     dropdownContent.classList.remove('active')
 })
 
+// ==============================
 import { LocalStorageThemeRepository } from "../infrastructure/localStorageThemeRepository.js"
     const themeRepository = new LocalStorageThemeRepository();
 
@@ -30,4 +32,20 @@ import { GetTheme } from "../application/GetTheme.js"
 
 const currentThem = getTheme.execute()
 document.documentElement.dataset.theme = currentThem;
+
+// ==============================
+import { LocalStorageLanguageRepository } from "../infrastructure/localStorageLanguageRepository.js"
+    const languageRepository = new LocalStorageLanguageRepository();
+
+import { GetLanguage } from "../application/GetLanguage.js"
+    const getLanguage = new GetLanguage(languageRepository);
+
+import { translations } from "./language/translations.js";
+
+import { LanguageView } from "./language/LanguageView.js";
+
+const languageView = new LanguageView(translations);
+
+const currentLanguage = getLanguage.execute();
+languageView.render(currentLanguage);
 

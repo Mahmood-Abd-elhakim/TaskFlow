@@ -21,7 +21,9 @@ export function getStats(tasks) {
     return { total, completed, pending, due, overdue, rate };
 }
 
-export function getWeeklyStats(tasks, range = "week") {
+export function getWeeklyStats(tasks, range = "week", language = 'en') {
+    const locale = language === 'ar' ? 'ar-EG' : 'en-US';
+
     let dates = [];
     let values = [];
 
@@ -32,7 +34,7 @@ export function getWeeklyStats(tasks, range = "week") {
             data.setMonth(data.getMonth() - i);
 
             const StringData = data.toLocaleDateString("en-CA").slice(0, 7); // "2026-12"
-            const monthName = data.toLocaleDateString("en-US", { month: "short" });
+            const monthName = data.toLocaleDateString(locale, { month: "short" });
             dates.push(monthName);
 
             const monthTasks = tasks.filter(task =>
@@ -46,7 +48,7 @@ export function getWeeklyStats(tasks, range = "week") {
             data.setDate(data.getDate() - i);
 
             const StringData = data.toLocaleDateString("en-CA");
-            const dayName = data.toLocaleDateString("en-US", { weekday: "short" });
+            const dayName = data.toLocaleDateString(locale, { weekday: "short" });
             dates.push(dayName);
 
             const dayTasks = tasks.filter(task =>

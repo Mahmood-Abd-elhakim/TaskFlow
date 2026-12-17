@@ -3,7 +3,9 @@ import { getStats } from "../sherd/helpers.js";
 import { renderWeekly } from "./charts/lineChart.js";
 
 export class TaskView{
-    constructor(){
+    constructor(translations){
+        this.translations = translations;
+
         this.taskDialog = document.querySelector('.task-form')
         this.taskForm = document.querySelector('#task-form')
         this.taskTitle = document.querySelector('#taskTitle')
@@ -21,7 +23,7 @@ export class TaskView{
 
         this.totalTasks = document.querySelector("#total_tasks b")
         this.completedTasks = document.querySelector("#completed_tasks b")
-        this.CompletionRate  = document.querySelector("#completed_tasks p")
+        this.CompletionRate  = document.querySelector("#completed_tasks #rate")
         this.pendingTasks = document.querySelector("#pending_tasks b")
         this.dueTasks = document.querySelector("#due_tasks b")
         this.overdueTasks = document.querySelector("#overdue_tasks b")
@@ -38,10 +40,15 @@ export class TaskView{
 
         this.rangeSelect = document.querySelector('#rangeSelect')
     }
-    renderTasks(tasks) {
+    renderTasks(tasks, language) {
+        
+
         this.taskList.innerHTML="";
 
+        const t = this.translations[language]
+
         tasks.forEach(task => {
+
             const taskElement = document.createElement("div");
             taskElement.classList.add("task-item");
 
@@ -61,10 +68,10 @@ export class TaskView{
             statsElement.classList.add("task-stats")
 
             const dueDateElement = document.createElement("b")
-            dueDateElement.textContent = task.dueDate ? `Due: ${task.dueDate}` : "No due date";
+            dueDateElement.textContent = task.dueDate ? `${t.due_label} ${task.dueDate}` : t.no_due_date;
             
             const statusElement = document.createElement("span")
-            statusElement.textContent = task.completed ? "completed" : "pending";
+            statusElement.textContent = task.completed ? t.status_completed : t.status_pending;
 
             statusElement.classList.add(
                 task.completed? "completed" : "pending"
@@ -200,7 +207,7 @@ export class TaskView{
         this.pendingTasks.textContent = stats.pending;
         this.dueTasks.textContent = stats.due;
         this.overdueTasks.textContent = stats.overdue;
-        this.CompletionRate.textContent = `${stats.rate}% of your tasks`;
+        this.CompletionRate.textContent = `${stats.rate}%`;
 
         this.donutPercent.textContent = `${stats.rate}%`;
         this.legendDone.textContent = `${stats.completed}`;

@@ -23,8 +23,8 @@
     <div class="app container">
         <aside class="sidebar">
             <div class="sidebar-header">
-                <a href="index.html">
-                    <img src="assets/img/logo.webp" alt="">
+                <a href="./index.html">
+                    <img src="./assets/img/logo.webp" alt="">
                     <h1>TaskFlow</h1>
                 </a>
                 <span><i class="fa-solid fa-ellipsis-vertical"></i></span>
@@ -32,15 +32,15 @@
 
             <nav>
                 <ul>
-                    <li class="active"><a href="index.html"><i class="fa-solid fa-house"></i> dashboard</a></li>
-                    <li><a href="#"><i class="fa-solid fa-clipboard-list"></i> all tasks</a></li>
-                    <li><a href="./setting.html"><i class="fa-solid fa-gear"></i> settings</a></li>
+                    <li><a href="./index.html"><i class="fa-solid fa-house"></i> <p data-i18n="dashboard"> dashboard </p> </a></li>
+                    <li><a href="#"><i class="fa-solid fa-clipboard-list"></i> <p data-i18n="all_tasks"> all tasks </p></a></li>
+                    <li class="active"><a href="/setting.html"><i class="fa-solid fa-gear"></i> <p data-i18n="settings"> settings </p></a></li>
                     <span> <i class="fa-solid fa-x"></i> </span>
                 </ul>
                 <div class="productive">
-                    <img src="assets/img/img-1.webp" alt="">
-                    <h4>stay productive!</h4>
-                    <p>you're doing great!</p>
+                    <img src="./assets/img/img-1.webp" alt="">
+                    <h4 data-i18n="productive_h4">stay productive!</h4>
+                    <p data-i18n="productive_p">you're doing great!</p>
                 </div>
             </nav>
 
@@ -48,12 +48,13 @@
         </aside>
 
         <div class="main">
+
             <header class="topbar">
                 <label class="search" >
                     <button type="button">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
-                    <input autocomplete="off" type="search" placeholder="Search Tasks...">
+                    <input data-i18n="search" autocomplete="off" type="search" placeholder="Search Tasks...">
                 </label>
 
                 <div class="right">
@@ -62,7 +63,7 @@
                         <span> 0 </span>
                     </label>
                     <div class="dropdown-text dropdown" >
-                        <img src="assets/img/user.jpeg" alt="">
+                        <img src="./assets/img/user.jpeg" alt="">
                         <p>user</p>
 
                         <i id="dropdown-btn" class="fa-solid fa-chevron-down"></i>
@@ -73,15 +74,15 @@
                                     <span class="dropdown-close">
                                         <i class="fa-solid fa-x"></i>
                                     </span>
-                                    <p class="name">user name</p>
+                                    <p class="name" >user name</p>
                                     <p class="email">user email</p>
                                 </div>
-                                <img src="assets/img/user.jpeg" alt="">
+                                <img src="./assets/img/user.jpeg" alt="">
                             </div>
                             <ul>
-                                <li>my profile <i class="fa-regular fa-user"></i></li>
-                                <li>account settings <i class="fa-solid fa-gear"></i></li>
-                                <li>logout <i class="fa-solid fa-arrow-right-from-bracket"></i></li>
+                                <li data-i18n="my_profile">my profile <i class="fa-regular fa-user"></i></li>
+                                <li data-i18n="account_settings">account settings <i class="fa-solid fa-gear"></i></li>
+                                <li data-i18n="logout">logout <i class="fa-solid fa-arrow-right-from-bracket"></i></li>
                             </ul>
                         </div>
                     </div>
@@ -95,11 +96,11 @@
                     <div>
                         <img src="assets/img/hand.webp" alt="">
                         <div class="welcome-text">
-                            <h4>good morning, user!</h4>
-                            <p>Here's what's happening with your tasks today.</p>
+                            <h4 data-i18n="welcome_h4">good morning, user!</h4>
+                            <p data-i18n="welcome_p">Here's what's happening with your tasks today.</p>
                         </div>
                     </div>
-                    <button><i class="fa-solid fa-plus"></i> add new task</button>
+                    <button data-i18n="btn_newTask">add new task</button>
                 </section>
 
                 <section class="cards ">
@@ -107,8 +108,8 @@
                         <span><i class="fa-solid fa-clipboard-list"></i></span>
                         <div class="card-text">
                             <b>0</b>
-                            <h4>total tasks</h4>
-                            <p>All tasks in your list</p>
+                            <h4 data-i18n="total_card_h4">total tasks</h4>
+                            <p data-i18n="total_card_p">All tasks in your list</p>
                         </div>
                     </div>
 
@@ -116,8 +117,8 @@
                         <span><i class="fa-solid fa-check"></i></span>
                         <div class="card-text">
                             <b>0</b>
-                            <h4>completed</h4>
-                            <p>0% of your tasks</p>
+                            <h4 data-i18n="completed_card_h4">completed</h4>
+                            <p><span id="rate"> 50%</span> <span data-i18n="completed_card_p">of your tasks</span></p>
                         </div>
                     </div>
 
@@ -125,8 +126,8 @@
                         <span><i class="fa-regular fa-clock"></i></span>
                         <div class="card-text">
                             <b>0</b>
-                            <h4>pending</h4>
-                            <p>Tasks still pending</p>
+                            <h4 data-i18n="pending_card_h4">pending</h4>
+                            <p data-i18n="pending_card_p">Tasks still pending</p>
                         </div>
                     </div>
 
@@ -134,8 +135,8 @@
                         <span><i class="fa-regular fa-calendar-days"></i></span>
                         <div class="card-text">
                             <b>0</b>
-                            <h4>due today</h4>
-                            <p>Tasks due today</p>
+                            <h4 data-i18n="dueData_card_h4">due today</h4>
+                            <p data-i18n="dueData_card_p">Tasks due today</p>
                         </div>
                     </div>
 
@@ -143,79 +144,79 @@
                         <span><i class="fa-regular fa-calendar-xmark"></i></span>
                         <div class="card-text">
                             <b>0</b>
-                            <h4>overdue</h4>
-                            <p>Tasks past due date</p>
+                            <h4 data-i18n="overdue_card_h4">overdue</h4>
+                            <p data-i18n="overdue_card_p">Tasks past due date</p>
                         </div>
                     </div>
 
                 </section>
 
                 <section class="productivity">
-            <div class="productivity-header">
-                <h2 class="productivity-title">Your Productivity Overview</h2>
-                <select class="productivity-range" id="rangeSelect">
-                    <option value="week">This Week</option>
-                    <option value="month">This Month</option>
-                </select>
-            </div>
-
-            <div class="productivity-body">
-
-                <div class="donut">
-                    <canvas id="donutChart">
-
-                    </canvas>
-                    <div class="donut-center">
-                        <strong id="donutPercent">67%</strong>
-                        <span>Completed</span>
+                    <div class="productivity-header">
+                        <h2 data-i18n="productivity_h2" class="productivity-title">Your Productivity Overview</h2>
+                        <select class="productivity-range" id="rangeSelect">
+                            <option data-i18n="option_week" value="week">This Week</option>
+                            <option data-i18n="option_month" value="month">This Month</option>
+                        </select>
                     </div>
-                </div>
 
-                <!-- الـ legend -->
-                <ul class="legend">
-                    <li><span class="legend-dot legend-dot-done"></span> Completed <b id="legendDone">16</b></li>
-                    <li><span class="legend-dot legend-dot-pending"></span> Pending <b id="legendPending">8</b></li>
-                </ul>
+                    <div class="productivity-body">
 
-                <!-- الـ line chart -->
-                <div class="weekly">
-                    <canvas id="weeklyChart">
+                        <div class="donut">
+                            <canvas id="donutChart">
 
-                    </canvas>
-                </div>
-            </div>
+                            </canvas>
+                            <div class="donut-center">
+                                <strong id="donutPercent">67%</strong>
+                                <span data-i18n="donut_center">Completed</span>
+                            </div>
+                        </div>
+
+                        <!-- الـ legend -->
+                        <ul class="legend">
+                            <li><span class="legend-dot legend-dot-done"></span> <p data-i18n="legend_completed">Completed</p> <b id="legendDone">16</b></li>
+                            <li><span class="legend-dot legend-dot-pending"></span> <p data-i18n="legend_pending">Pending</p> <b id="legendPending">8</b></li>
+                        </ul>
+
+                        <!-- الـ line chart -->
+                        <div class="weekly">
+                            <canvas id="weeklyChart">
+
+                            </canvas>
+                        </div>
+                    </div>
                 </section>
 
                 <dialog class="task-form">
                     <form id="task-form">
                         <div class="header">
-                            <h1>create new task</h1>
+                            <h1 data-i18n="task_header">create new task</h1>
                             <span><i class="fa-solid fa-x"></i></span>
                         </div>
 
                         <label>
-                            <p>task title</p>
-                            <input autocomplete="off" type="text" id="taskTitle" placeholder="Enter task name" required>
+                            <p data-i18n="task_title">task title</p>
+                            <input data-i18n="task_title_input" autocomplete="off" type="text" id="taskTitle" placeholder="Enter task name" required>
                         </label>
 
                         <label>
-                            <p>add due date</p>
-                            <input id="due_data" type="date" placeholder="Select Date">
+                            <p data-i18n="task_dueDate">add due date</p>
+                            <input data-i18n="task_dueDate_input" id="due_data" type="date" placeholder="Select Date">
                         </label>
 
                         <label>
-                            <p>write description</p>
-                            <textarea id="taskDescription" placeholder="Enter task description"></textarea>
+                            <p data-i18n="task_description">write description</p>
+                            <textarea data-i18n="task_description_input" id="taskDescription" placeholder="Enter task description"></textarea>
                         </label>
                         <div class="action">
-                            <button class="save-task" type="submit">save</button>
-                            <button class="close-task" type="button">cancel</button>
+                            <button data-i18n="task_action_save" class="save-task" type="submit">save</button>
+                            <button data-i18n="task_action_close" class="close-task" type="button">cancel</button>
                         </div>
                     </form>
                 </dialog>
 
                 <section class="tasks-section">
-                    <h2>My Tasks</h2>
+                    <h2 data-i18n="tasks_section_h2">My Tasks</h2>
 
                     <div id="tasksList"></div>
                 </section>
@@ -223,27 +224,27 @@
                 <dialog id="editTaskDialog" class="edit-task-dialog">
                     <form id="editTaskForm">
                         <div class="header">
-                            <h2>Edit Task</h2>
+                            <h2 data-i18n="edit_task">Edit Task</h2>
                             <span><i class="fa-solid fa-x"></i></span>
                         </div>
                         <label>
-                            <p>Rename task</p>
-                            <input type="text" id="editTaskTitle" placeholder="Enter the new task name" required>
+                            <p data-i18n="rename_task">Rename task</p>
+                            <input data-i18n="rename_task_input" type="text" id="editTaskTitle" placeholder="Enter the new task name" required>
                         </label>
 
                         <label>
-                            <p>edit due date</p>
-                            <input id="editDueData" type="date" placeholder="Select Date">
+                            <p data-i18n="edit_dueDate">edit due date</p>
+                            <input data-i18n="edit_dueDate_input" id="editDueData" type="date" placeholder="Select Date">
                         </label>
 
                         <label>
-                            <p>Edit description</p>
-                            <textarea placeholder="Edit task description" id="editTaskDescription"></textarea>
+                            <p data-i18n="edit_description">Edit description</p>
+                            <textarea data-i18n="edit_description_input" data-i18n="edit_description_input" placeholder="Edit task description" id="editTaskDescription"></textarea>
                         </label>
 
                         <div class="action">
-                            <button type="submit">save changes</button>
-                            <button type="button" id="cancleEdit">cancel</button>
+                            <button data-i18n="edit_task_action_save" type="submit">save changes</button>
+                            <button data-i18n="edit_task_action_close" type="button" id="cancleEdit">cancel</button>
                         </div>
                     </form>
 
@@ -253,7 +254,7 @@
                 <footer>
                     <div class="footer-header">
                         <div class="logo">
-                            <img src="assets/img/logo.webp" alt="">
+                            <img src="./assets/img/logo.webp" alt="">
                             <h1>taskFlow</h1>
                         </div>
                         <aside>
@@ -262,10 +263,10 @@
                         </aside>
                     </div>
                     <div class="footer-text">
-                        <p>Made for better productivity</p>
-                        <p>version 1.0.0</p>
+                        <p data-i18n="footer_p">Made for better productivity</p>
+                        <p data-i18n="version">version 1.0.0</p>
                     </div>
-                    <div class="footer-bottom">
+                    <div class="footer-bottom" data-i18n="footer">
                         &copy; 2026 TaskFlow. all rights reserved
                     </div>
                 </footer>

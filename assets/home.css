@@ -388,7 +388,7 @@ main .welcome button i{
 .main main .cards .card.active{
     border: 1px solid var(--primary-purple);
 }
-.main main .cards .card span {
+.main main .cards .card > span {
     border-radius: var(--border-radius-circle);
     display: flex;
     align-items: center;
@@ -422,7 +422,7 @@ main .welcome button i{
 .main main .cards .card#completed_tasks{
     border-left: 4px solid var(--success-green);
 }
-.main main .cards .card#completed_tasks span{
+.main main .cards .card#completed_tasks > span{
     background: var(--success-green);
 }
 .main main .cards .card#pending_tasks{
@@ -447,9 +447,9 @@ main .welcome button i{
 
 /* start add task */
 .main main dialog.task-form{
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    transform: translate(50%, -50%);
     height: 80vh;
     width: 400px;
     background-color: var(--sidebar);
@@ -492,7 +492,7 @@ main .welcome button i{
     border: 2px solid var(--background);
     border-radius: var(--border-radius-s);
     height: 40px;
-    padding-left: 10px;
+    padding-inline-start: 10px;
     color: var(--text);
 }
 .main main dialog.task-form form label input[type="date"]::-webkit-calendar-picker-indicator {
@@ -622,7 +622,7 @@ main .welcome button i{
     height: 15px;
     display: block;
     border-radius: var(--border-radius-circle);
-    margin-right: 10px;
+    margin-inline-end: 10px;
 } 
 .productivity .productivity-body .legend li .legend-dot-done{
     background-color: var(--success-green);
@@ -631,10 +631,10 @@ main .welcome button i{
     background-color: var(--border-color);
 }
 .productivity .productivity-body .legend li #legendDone{
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 .productivity .productivity-body .legend li #legendPending{
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 .weekly {
     flex: 1;
@@ -736,9 +736,9 @@ input[type="checkbox"] {
 /*  start editTaskDialog */
 .main main .edit-task-dialog{
     padding: 20px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    transform: translate(50%, -50%);
     height: 80vh;
     width: 400px;
     background-color: var(--sidebar);
@@ -780,7 +780,7 @@ input[type="checkbox"] {
     border: 2px solid var(--background);
     border-radius: var(--border-radius-s);
     height: 40px;
-    padding-left: 10px;
+    padding-inline-start: 10px;
     color: var(--text);
 }
 .main main .edit-task-dialog form label input[type="date"]::-webkit-calendar-picker-indicator {

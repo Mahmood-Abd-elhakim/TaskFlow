@@ -14,7 +14,7 @@ import { DeleteTask } from "./application/DeleteTask.js";
 const deleteTask = new DeleteTask(taskRepository)
 
 import { TaskView } from "./presentation/TaskView.js";
-const taskView = new TaskView();
+const taskView = new TaskView(translations);
 
 import { FilterTasks } from "./application/FilterTask.js";
 const filterTasks = new FilterTasks()
@@ -25,6 +25,14 @@ const searchTasks = new SearchTasks()
 import { getStats, getWeeklyStats } from "./sherd/helpers.js";
 
 import { renderDonut } from "./presentation/charts/donutChart.js";
+
+import { translations } from "./presentation/language/translations.js";
+
+import { LocalStorageLanguageRepository } from "./infrastructure/localStorageLanguageRepository.js";
+import { GetLanguage } from "./application/GetLanguage.js";
+
+const languageRepository = new LocalStorageLanguageRepository();
+const getLanguage = new GetLanguage(languageRepository);
 
 taskView.bindAddTask(async (taskData) => {
     await addTask.execute({
@@ -82,13 +90,16 @@ taskView.bindRangeChange(async (value) => {
 async function refresh() {
     const tasks = await getTasks.execute();  
     const stats = getStats(tasks);
-    const weeklyStats = getWeeklyStats(tasks, currentRange);
     const filteredTasks = filterTasks.execute(tasks, currentFilter)
     const searchedTasks = searchTasks.execute(filteredTasks, currentSearch)
-    
-    taskView.renderTasks(searchedTasks);
+    const language = getLanguage.execute();
+    const weeklyStats = getWeeklyStats(tasks, currentRange, language);
+
+    taskView.renderTasks(searchedTasks, language);
     taskView.renderStats(stats);
     taskView.renderWeeklyStats(weeklyStats);
     renderDonut (stats.completed, (stats.total - stats.completed ))
+
+
 }
 refresh()
